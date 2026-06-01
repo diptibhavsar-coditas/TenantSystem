@@ -1,4 +1,4 @@
-package com.example.TenantSystem.entity;
+package com.example.TenantSystem.entity.master;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -13,11 +13,19 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long user_id;
+    private Long id;
 
-    private String username;
+    private String fullname;
 
+    private String email;
     private String password;
 
-    private String role;
+    private Long phoneNo;
+
+
+    @Enumerated(EnumType.STRING)
+    private User_Type userType;
+
+    private boolean isActive;
+
 }
