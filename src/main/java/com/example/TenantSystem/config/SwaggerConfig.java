@@ -16,15 +16,8 @@ public class SwaggerConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Restaurant Management System API")
+                        .title("Electricity-Provider Application API's ")
                         .version("1.0")
-                        .description("Enterprise Level API Documentation"))
-                .addSecurityItem(new SecurityRequirement().addList("BearerAuth"))
-                .components(new Components()
-                        .addSecuritySchemes("BearerAuth",
-                                new SecurityScheme()
-                                        .type(SecurityScheme.Type.HTTP)
-                                        .scheme("bearer")
-                                        .bearerFormat("JWT")));
+                        .description("API documentation for the Electricity-Provider Platform"));
     }
 }

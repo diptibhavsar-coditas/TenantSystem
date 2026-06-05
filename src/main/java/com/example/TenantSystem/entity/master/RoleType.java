@@ -1,6 +1,6 @@
 package com.example.TenantSystem.entity.master;
 
-public enum User_Type {
+public enum RoleType {
     MANAGEMENT,
     SALES_POC,
     STATE_HEAD,
