@@ -1,19 +1,21 @@
-package com.example.TenantSystem.entity.master;
+package com.example.TenantSystem.Entity.master;
 
-import com.example.TenantSystem.entity.tenant.Tenant;
+import com.example.TenantSystem.Enum.RoleType;
+import com.example.TenantSystem.Entity.tenant.Tenant;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.JoinFormula;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 @Table( name = "users")
-@RequiredArgsConstructor
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Setter
 @Getter
-@Builder
+
 public class User {
 
     @Id

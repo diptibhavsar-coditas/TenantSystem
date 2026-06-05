@@ -1,5 +1,6 @@
-package com.example.TenantSystem.entity.master;
+package com.example.TenantSystem.Entity.master;
 
+import com.example.TenantSystem.Enum.RoleType;
 import jakarta.persistence.*;
 import lombok.*;
 

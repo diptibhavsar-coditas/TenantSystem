@@ -1,4 +1,4 @@
-package com.example.TenantSystem.entity.tenant;
+package com.example.TenantSystem.Enum;
 
 public enum TenantStatus {
         ACTIVE ,

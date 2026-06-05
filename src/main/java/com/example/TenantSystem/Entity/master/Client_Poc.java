@@ -1,15 +1,13 @@
-package com.example.TenantSystem.entity.master;
+package com.example.TenantSystem.Entity.master;
 
 
 import jakarta.persistence.*;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Table( name = "Client_POC")
-@RequiredArgsConstructor
+@AllArgsConstructor
+@NoArgsConstructor
 @Setter
 @Getter
 @Builder

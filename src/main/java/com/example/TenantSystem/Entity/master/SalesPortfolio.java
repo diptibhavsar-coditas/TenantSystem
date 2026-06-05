@@ -1,16 +1,13 @@
-package com.example.TenantSystem.entity.master;
+package com.example.TenantSystem.Entity.master;
 
 import jakarta.persistence.*;
-import jdk.jfr.Enabled;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Entity
 @Getter
 @Setter
-@RequiredArgsConstructor
+@AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class SalesPortfolio {
 

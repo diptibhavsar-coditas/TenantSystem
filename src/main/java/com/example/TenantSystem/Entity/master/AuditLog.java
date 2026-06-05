@@ -1,4 +1,4 @@
-package com.example.TenantSystem.entity.master;
+package com.example.TenantSystem.Entity.master;
 
 import jakarta.persistence.*;
 import lombok.*;

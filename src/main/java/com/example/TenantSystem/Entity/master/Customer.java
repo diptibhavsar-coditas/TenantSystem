@@ -1,18 +1,19 @@
-package com.example.TenantSystem.entity.master;
+package com.example.TenantSystem.Entity.master;
 
 
-import com.example.TenantSystem.entity.tenant.Tenant;
+import com.example.TenantSystem.Entity.tenant.City;
+import com.example.TenantSystem.Entity.tenant.District;
+import com.example.TenantSystem.Entity.tenant.State;
+import com.example.TenantSystem.Entity.tenant.Tenant;
 import jakarta.persistence.*;
 import lombok.*;
-import org.modelmapper.internal.bytebuddy.implementation.bind.MethodDelegationBinder;
-
-import javax.crypto.Cipher;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
+@Entity
 @Table(name = "customers")
 public class Customer extends BaseEntity {
 

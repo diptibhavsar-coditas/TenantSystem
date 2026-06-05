@@ -1,8 +1,9 @@
-package com.example.TenantSystem.entity.tenant;
+package com.example.TenantSystem.Entity.tenant;
 
 
-import com.example.TenantSystem.entity.master.BaseEntity;
-import com.example.TenantSystem.entity.master.User;
+import com.example.TenantSystem.Enum.TenantStatus;
+import com.example.TenantSystem.Entity.master.BaseEntity;
+import com.example.TenantSystem.Entity.master.User;
 import jakarta.persistence.*;
 import lombok.*;
 

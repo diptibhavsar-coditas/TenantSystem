@@ -1,4 +1,4 @@
-package com.example.TenantSystem.entity.master;
+package com.example.TenantSystem.Enum;
 
 public enum RoleType {
     MANAGEMENT,
