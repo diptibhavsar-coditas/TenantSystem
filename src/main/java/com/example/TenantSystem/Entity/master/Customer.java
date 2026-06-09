@@ -12,37 +12,40 @@ import lombok.*;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
 @Entity
 @Table(name = "customers")
 public class Customer extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(nullable = false,length = 60)
+    private String tenantCode;
 
-    private String name ;
+    @Column(nullable = false,length = 100)
+    private String fullName;
 
+    @Column(nullable = false,length = 50)
     private String email;
 
-    private Long mobile ;
+    @Column(nullable = false, length=100)
+    private String addresLine;
 
-    private String address;
+    @Column(nullable = false, length=100)
+    private String areaName;
 
-    private Long pincode;
+    @Column(nullable = false, length=20)
+    private String district;
 
-    @ManyToOne
-    @JoinColumn(name = "tenant_id")
-    private Tenant tenant;
+    @Column(nullable = false, length=20)
+    private String City;
 
-    @ManyToOne
-    private District district;
+    @Column(nullable = false, length=20)
+    private String State;
 
-    @ManyToOne
-    private City city;
+    @Column(nullable = false)
+    private Long pinCode;
 
-    @ManyToOne
-    private State state;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 40)
+    private MeterCategory meterCategory;
 
 
 }

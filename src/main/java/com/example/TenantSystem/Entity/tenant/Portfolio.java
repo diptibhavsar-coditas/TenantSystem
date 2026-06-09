@@ -16,21 +16,15 @@ import java.time.LocalDate;
 @Builder
 public class Portfolio extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(nullable = false, length = 60)
+    private String tenantCode;
 
-    @ManyToOne
-    @JoinColumn(name = "sales_user_id")
-    private User salesPerson;
+    @Column(nullable = false, length = 160)
+    private String salesOwnerEmail;
 
-    @ManyToOne
-    @JoinColumn(name = "tenant_id")
-    private Tenant tenant;
+    @Column(nullable = false, length = 120)
+    private String providerPocName;
 
-    @ManyToOne
-    @JoinColumn(name = "tenant_poc_id")
-    private User tenantPoc;
-
-    private LocalDate assignedDate;
+    @Column(nullable = false, length = 160)
+    private String providerPocEmail;
 }

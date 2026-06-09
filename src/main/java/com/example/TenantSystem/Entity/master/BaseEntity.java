@@ -2,27 +2,19 @@ package com.example.TenantSystem.Entity.master;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import java.time.Instant;
 
-import java.time.LocalDateTime;
 
 @MappedSuperclass
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-
-@EntityListeners(AuditingEntityListener.class)
 public abstract class BaseEntity {
 
-    @CreationTimestamp
-    @Column(updatable = false)
-    private LocalDateTime createdAt;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id ;
 
-    @UpdateTimestamp
-    private LocalDateTime updatedAt;
-
-    private Boolean active = true; //up or not
+    private Instant createdAt = Instant.now();
 }

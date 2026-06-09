@@ -1,19 +1,19 @@
 package com.example.TenantSystem.Enum;
 
-public enum RoleType {
+public enum Role {
     MANAGEMENT,
-    SALES_POC,
+    SALES,
     STATE_HEAD,
     DISTRICT_HEAD,
     CITY_HEAD,
     TECHNICIAN,
     BILLER,
-    CLIENT_POC,
+    PROVIDER_POC,
     OPERATIONAL_HEAD,
-    M2,
-    M1,
-    PERSONNEL,
-    CUSTOMER,
-    CRM
+    BPO_HIGHER_MANAGER,
+    BPO_MANAGER,
+    BPO_PERSONNEL,
+    CRM,
+    CUSTOMER
 
 }

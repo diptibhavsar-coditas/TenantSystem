@@ -1,6 +1,6 @@
 package com.example.TenantSystem.Entity.master;
 
-import com.example.TenantSystem.Enum.RoleType;
+import com.example.TenantSystem.Enum.Role;
 import com.example.TenantSystem.Entity.tenant.Tenant;
 import jakarta.persistence.*;
 import lombok.*;
@@ -33,9 +33,9 @@ public class User {
     private Long phoneNo;
 
     @Enumerated(EnumType.STRING)
-    private RoleType userType;
+    private Role userType;
 
-   // private boolean isActive;
+    private boolean isActive;
 
 
     @ManyToMany(fetch =FetchType.EAGER)
@@ -43,7 +43,7 @@ public class User {
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id")
     )
-    private Set<Role> roles = new HashSet<>();
+    private Set<com.example.TenantSystem.Entity.master.Role> role = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tenant_id")

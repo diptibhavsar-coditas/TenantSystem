@@ -1,6 +1,5 @@
 package com.example.TenantSystem.Entity.master;
 
-import com.example.TenantSystem.Enum.RoleType;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,5 +18,5 @@ public class Role {
 
     @Enumerated(EnumType.STRING)
     @Column(unique = true)
-    private RoleType roleName;
+    private com.example.TenantSystem.Enum.Role roleName;
 }
