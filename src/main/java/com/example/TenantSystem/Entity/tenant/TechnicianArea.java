@@ -1,6 +1,5 @@
 package com.example.TenantSystem.Entity.tenant;
 import com.example.TenantSystem.Entity.master.BaseEntity;
-import com.example.TenantSystem.Entity.master.User;
 import jakarta.persistence.*;
 import lombok.*;
 

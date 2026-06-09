@@ -1,8 +1,10 @@
 package com.example.TenantSystem.Entity.master;
 
 
+import com.example.TenantSystem.Enum.Role;
 import jakarta.persistence.*;
 import lombok.*;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -33,4 +35,6 @@ public class AppUser extends BaseEntity {
 
         private boolean active=true;
 
+        public <E> AppUser(String mail, @Nullable String encode, String coditasAdmin, Object o, Set<E> management) {
+        }
 }

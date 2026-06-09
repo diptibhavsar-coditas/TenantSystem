@@ -1,10 +1,7 @@
 package com.example.TenantSystem.Entity.master;
 
 
-import com.example.TenantSystem.Entity.tenant.City;
-import com.example.TenantSystem.Entity.tenant.District;
-import com.example.TenantSystem.Entity.tenant.State;
-import com.example.TenantSystem.Entity.tenant.Tenant;
+import com.example.TenantSystem.Enum.MeterCategory;
 import jakarta.persistence.*;
 import lombok.*;
 

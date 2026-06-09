@@ -3,7 +3,6 @@ package com.example.TenantSystem.Entity.tenant;
 
 import com.example.TenantSystem.Enum.TenantStatus;
 import com.example.TenantSystem.Entity.master.BaseEntity;
-import com.example.TenantSystem.Entity.master.User;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -19,24 +18,17 @@ import java.util.List;
 @Builder
 public class Tenant  extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @Column(nullable = false, unique = true, length = 60)
+    private String tenantCode;
 
-    private String companyName;
+    @Column(nullable = false, length = 120)
+    private String providerName;
 
-    @Column(unique = true)
-    private String companyCode;
+    @Column(nullable = false, length = 120)
+    private String pocName;
 
-    private String email;
+    @Column(nullable = false, length = 160)
+    private String pocEmail;
 
-    private String phone;
-
-    private String address;
-
-    @Enumerated(EnumType.STRING)
-    private TenantStatus status;
-
-    @OneToMany(mappedBy = "tenant")
-    private List<User> users = new ArrayList<>();
+    private boolean active = true;
 }
