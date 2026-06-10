@@ -1,13 +1,10 @@
 package com.example.TenantSystem.Entity.tenant;
-
-
-import com.example.TenantSystem.Enum.TenantStatus;
 import com.example.TenantSystem.Entity.master.BaseEntity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
-
-import java.util.ArrayList;
-import java.util.List;
 
 @Entity
 @Table(name = "tenants")
@@ -15,7 +12,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Tenant  extends BaseEntity {
 
     @Column(nullable = false, unique = true, length = 60)
@@ -31,4 +27,7 @@ public class Tenant  extends BaseEntity {
     private String pocEmail;
 
     private boolean active = true;
+
+    public Tenant(String code, @NotBlank @Size(min = 2, max = 120) String s, @NotBlank @Size(min = 2, max = 120) String s1, @Email @NotBlank String s2) {
+    }
 }

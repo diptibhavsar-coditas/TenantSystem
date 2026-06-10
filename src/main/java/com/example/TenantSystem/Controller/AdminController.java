@@ -1,8 +1,10 @@
 package com.example.TenantSystem.Controller;
 
+import com.example.TenantSystem.DTO.TenantRequest;
 import com.example.TenantSystem.DTO.UserRequest;
 import com.example.TenantSystem.Entity.master.AppUser;
 import com.example.TenantSystem.Entity.tenant.Tenant;
+import com.example.TenantSystem.service.TenantService;
 import com.example.TenantSystem.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;

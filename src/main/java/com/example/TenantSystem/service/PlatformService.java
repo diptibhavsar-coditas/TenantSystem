@@ -1,12 +1,18 @@
 package com.example.TenantSystem.service;
+import com.example.TenantSystem.DTO.*;
 import com.example.TenantSystem.Entity.master.Customer;
 import com.example.TenantSystem.Entity.master.MeterTypeConfig;
+import com.example.TenantSystem.Entity.tenant.Bill;
+import com.example.TenantSystem.Entity.tenant.Complaints;
 import com.example.TenantSystem.Entity.tenant.Portfolio;
 import com.example.TenantSystem.Entity.tenant.ServiceLocation;
 import com.example.TenantSystem.exception.BadRequestException;
+import com.example.TenantSystem.exception.NotFoundException;
 import com.example.TenantSystem.repository.BillRepository;
 import com.example.TenantSystem.repository.ComplaintRepository;
 import com.example.TenantSystem.repository.CustomerRepository;
+import com.example.TenantSystem.repository.PortfolioRepository;
+import com.example.TenantSystem.tenant.TenantSchemaService;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -90,16 +96,16 @@ public class PlatformService {
         return billRepository.save(new Bill(request.tenantCode().toLowerCase(), request.customerId(), request.unitsConsumed(), total, request.dueDate()));
     }
 
-    public Complaint createComplaint(ComplaintRequest request) {
+    public Complaints createComplaint(ComplaintRequest request) {
         ensure(request.tenantCode());
         customerRepository.findById(request.customerId())
                 .filter(c -> c.getTenantCode().equalsIgnoreCase(request.tenantCode()))
                 .orElseThrow(() -> new NotFoundException("Customer not found for tenant"));
-        return complaintRepository.save(new Complaint(request.tenantCode().toLowerCase(), request.customerId(), request.issueDescription()));
+        return complaintRepository.save(new Complaints(request.tenantCode().toLowerCase(), request.customerId(), request.issueDescription()));
     }
 
-    public Complaint updateComplaint(Long id, ComplaintActionRequest request) {
-        Complaint complaint = complaintRepository.findById(id)
+    public Complaints updateComplaint(Long id, ComplaintActionRequest request) {
+        Complaints complaint = complaintRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Complaint not found"));
         if (request.technicianEmail() != null && !request.technicianEmail().isBlank()) {
             complaint.assignTechnician(request.technicianEmail());
@@ -128,7 +134,7 @@ public class PlatformService {
         return billRepository.findByTenantCode(tenantCode.toLowerCase());
     }
 
-    public List<Complaint> complaints(String tenantCode) {
+    public List<Complaints> complaints(String tenantCode) {
         return complaintRepository.findByTenantCode(tenantCode.toLowerCase());
     }
 

@@ -34,4 +34,5 @@ public class UserService {
     public List<AppUser> list() {
         return appUserRepository.findAll();
 
+    }
 }
