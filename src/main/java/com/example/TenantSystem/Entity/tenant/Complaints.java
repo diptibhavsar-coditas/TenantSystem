@@ -2,7 +2,7 @@ package com.example.TenantSystem.Entity.tenant;
 
 import com.example.TenantSystem.Enum.ComplaintStatus;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Null;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,4 +32,13 @@ public class Complaints {
     @Column(nullable = false,length = 40)
     private ComplaintStatus status = ComplaintStatus.OPEN;
 
+    public Complaints(String lowerCase, @NotNull @Min(1) Long aLong, @NotBlank @Size(min = 10, max = 500) String s) {
+    }
+
+    public void assignTechnician(@Email String s) {
+    }
+
+    public void changeStatus(@NotNull ComplaintStatus status) {
+        
+    }
 }

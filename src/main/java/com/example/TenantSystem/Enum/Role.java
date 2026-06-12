@@ -14,6 +14,6 @@ public enum Role {
     BPO_MANAGER,
     BPO_PERSONNEL,
     CRM,
-    CUSTOMER
-
+    CUSTOMER,
+    OWNER
 }

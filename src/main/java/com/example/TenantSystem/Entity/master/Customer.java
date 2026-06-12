@@ -3,6 +3,7 @@ package com.example.TenantSystem.Entity.master;
 
 import com.example.TenantSystem.Enum.MeterCategory;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.*;
 
 @Getter
@@ -45,4 +46,6 @@ public class Customer extends BaseEntity {
     private MeterCategory meterCategory;
 
 
+    public Customer(String lowerCase, @NotBlank @Size(min = 2, max = 120) String fullName, @Email @NotBlank String email, @NotBlank @Size(min = 5, max = 120) String addresLine, @NotBlank @Size(min = 2, max = 80) String areaName, @NotBlank @Size(min = 2, max = 80) String district, @NotBlank @Size(min = 2, max = 80) String city, @NotBlank @Size(min = 2, max = 80) String state, @NotBlank @Pattern(regexp = "^[1-9][0-9]{5}$") String pincode, @NotNull MeterCategory meterCategory) {
+    }
 }

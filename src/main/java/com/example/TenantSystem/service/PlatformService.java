@@ -8,10 +8,7 @@ import com.example.TenantSystem.Entity.tenant.Portfolio;
 import com.example.TenantSystem.Entity.tenant.ServiceLocation;
 import com.example.TenantSystem.exception.BadRequestException;
 import com.example.TenantSystem.exception.NotFoundException;
-import com.example.TenantSystem.repository.BillRepository;
-import com.example.TenantSystem.repository.ComplaintRepository;
-import com.example.TenantSystem.repository.CustomerRepository;
-import com.example.TenantSystem.repository.PortfolioRepository;
+import com.example.TenantSystem.repository.*;
 import com.example.TenantSystem.tenant.TenantSchemaService;
 import org.springframework.stereotype.Service;
 
@@ -76,11 +73,11 @@ public class PlatformService {
                 request.fullName(),
                 request.email(),
                 request.addressLine(),
+                request.areaName(),
                 request.stateName(),
                 request.districtName(),
                 request.cityName(),
                 request.pincode(),
-                request.areaName(),
                 request.meterCategory()));
     }
 

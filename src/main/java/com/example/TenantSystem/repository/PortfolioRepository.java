@@ -7,5 +7,5 @@ import java.util.List;
 
 public interface PortfolioRepository extends JpaRepository<Portfolio ,Long> {
     List<Portfolio> findByTenantCode(String tenantCode);
-    List<Portfolio> findBySalesOwnerEmail(String salesOwnerEmail);
+   // List<Portfolio> findBySalesOwnerEmail(String salesOwnerEmail);
 }
