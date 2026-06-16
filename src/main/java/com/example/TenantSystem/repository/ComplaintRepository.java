@@ -1,11 +1,12 @@
 package com.example.TenantSystem.repository;
 
-import com.example.TenantSystem.Entity.tenant.Complaints;
-import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface ComplaintRepository extends JpaRepository<Complaints,Long> {
-    List<Complaints> findByTenantCode(String tenantCode);
-    List<Complaints> findByTenantCodeAndCustomerId(String tenantCode, Long customerId);
+import com.example.TenantSystem.Entity.tenant.Complaint;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ComplaintRepository extends JpaRepository<Complaint, Long> {
+    List<Complaint> findByTenantCode(String tenantCode);
+    List<Complaint> findByTenantCodeAndCustomerId(String tenantCode, Long customerId);
 }

@@ -1,18 +1,13 @@
 package com.example.TenantSystem.Entity.tenant;
+
 import com.example.TenantSystem.Entity.master.BaseEntity;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "tenants")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-public class Tenant  extends BaseEntity {
+public class Tenant extends BaseEntity {
 
     @Column(nullable = false, unique = true, length = 60)
     private String tenantCode;
@@ -28,6 +23,33 @@ public class Tenant  extends BaseEntity {
 
     private boolean active = true;
 
-    public Tenant(String code, @NotBlank @Size(min = 2, max = 120) String s, @NotBlank @Size(min = 2, max = 120) String s1, @Email @NotBlank String s2) {
+    protected Tenant() {
+    }
+
+    public Tenant(String tenantCode, String providerName, String pocName, String pocEmail) {
+        this.tenantCode = tenantCode;
+        this.providerName = providerName;
+        this.pocName = pocName;
+        this.pocEmail = pocEmail;
+    }
+
+    public String getTenantCode() {
+        return tenantCode;
+    }
+
+    public String getProviderName() {
+        return providerName;
+    }
+
+    public String getPocName() {
+        return pocName;
+    }
+
+    public String getPocEmail() {
+        return pocEmail;
+    }
+
+    public boolean isActive() {
+        return active;
     }
 }

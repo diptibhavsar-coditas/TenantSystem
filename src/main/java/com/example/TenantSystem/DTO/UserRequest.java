@@ -1,7 +1,12 @@
 package com.example.TenantSystem.DTO;
-import com.example.TenantSystem.Enum.Role;
-import jakarta.validation.constraints.*;
 
+
+import com.example.TenantSystem.Enum.Role;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import java.util.Set;
 
 public record UserRequest(

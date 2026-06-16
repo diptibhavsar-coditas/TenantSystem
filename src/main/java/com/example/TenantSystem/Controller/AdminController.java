@@ -7,10 +7,9 @@ import com.example.TenantSystem.Entity.tenant.Tenant;
 import com.example.TenantSystem.service.TenantService;
 import com.example.TenantSystem.service.UserService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -24,6 +23,8 @@ public class AdminController {
         this.tenantService = tenantService;
         this.userService = userService;
     }
+
+    @DeleteMapping("/delete")
 
     @PostMapping("/tenants")
     public Tenant createTenant(@Valid @RequestBody TenantRequest request) {

@@ -1,40 +1,52 @@
 package com.example.TenantSystem.service;
 
-import com.example.TenantSystem.DTO.InvitationRequest;
-import com.example.TenantSystem.DTO.InvitationResponse;
-import com.example.TenantSystem.Entity.master.Invitation;
-import com.example.TenantSystem.Enum.Role;
-import jakarta.validation.Valid;
+import com.example.TenantSystem.Entity.master.Invitation_token;
+import com.example.TenantSystem.repository.InvitationTokenRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 public class InvitationService {
 
-    private final Invitation invitation;
+    private  final InvitationTokenRepository repository;
+    private  final EmailService emailService;
 
-    private final Role role;
+    public  void inviteProvider(String email){
+        String token = UUID.randomUUID().toString();
 
-    public InvitationService(Invitation invitation, Role role) {
-        this.invitation = invitation;
-        this.role = role;
+        Invitation_token invitation= Invitation_token.builder()
+                .email(email)
+                .token(token)
+                .expiresAt(LocalDateTime.now().plusHours(48))
+                .used(false)
+                .build();
+
+        repository.save(invitation);
+
+        emailService.sendInvitationEmail(email,token);
     }
 
-    public List<InvitationResponse> getInvitations(String name) {
+    public Invitation_token validateToken(String token){
+        Invitation_token invitationToken= repository.findByToken(token).orElseThrow(()-> new RuntimeException("Invalid Invitation Token"));
 
+        if(invitationToken.isUsed()){
+            throw  new RuntimeException("Invitation Already used");
+        }
+
+        if(invitationToken.getExpiresAt().isBefore(LocalDateTime.now())){
+            throw  new RuntimeException("Invitation Expired");
+        }
+
+        return invitationToken;
     }
 
-    public Invitation sendInvitation(@Valid InvitationRequest request, String name) {
-
-
-    }
-
-    public InvitationResponse getInvitationById(Long invitationId, String name) {
-        return null;
-    }
-
-    public void cancelInvitation(Long invitationId, String name) {
-
+    public void markedAsUse(String token){
+        Invitation_token token1 = validateToken(token);
+        token1.setUsed(true);
+        repository.save(token1);
     }
 }

@@ -1,5 +1,7 @@
 package com.example.TenantSystem.config;
 
+import java.util.Set;
+
 import com.example.TenantSystem.Entity.master.AppUser;
 import com.example.TenantSystem.Enum.Role;
 import com.example.TenantSystem.repository.AppUserRepository;
@@ -7,8 +9,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.crypto.password.PasswordEncoder;
-
-import java.util.Set;
 
 @Configuration
 public class DataSeeder {

@@ -1,16 +1,12 @@
 package com.example.TenantSystem.Entity.tenant;
 
 import com.example.TenantSystem.Entity.master.BaseEntity;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "portfolios")
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
 public class Portfolio extends BaseEntity {
 
     @Column(nullable = false, length = 60)
@@ -24,4 +20,14 @@ public class Portfolio extends BaseEntity {
 
     @Column(nullable = false, length = 160)
     private String providerPocEmail;
+
+    protected Portfolio() {
+    }
+
+    public Portfolio(String tenantCode, String salesOwnerEmail, String providerPocName, String providerPocEmail) {
+        this.tenantCode = tenantCode;
+        this.salesOwnerEmail = salesOwnerEmail;
+        this.providerPocName = providerPocName;
+        this.providerPocEmail = providerPocEmail;
+    }
 }

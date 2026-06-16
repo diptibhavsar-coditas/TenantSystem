@@ -1,11 +1,10 @@
 package com.example.TenantSystem.Controller;
 
 
-import com.example.TenantSystem.DTO.InvitationRequest;
-import com.example.TenantSystem.DTO.InvitationResponse;
-import com.example.TenantSystem.Entity.master.Invitation;
+import com.example.TenantSystem.DTO.InvitationProviderRequest;
 import com.example.TenantSystem.service.InvitationService;
 import jakarta.validation.Valid;
+import jakarta.websocket.server.PathParam;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,33 +23,27 @@ public class InvitationController {
         this.invitationService = invitationService;
     }
 
-    @PostMapping
-    @PreAuthorize("hasRole('OWNER','MANAGEMENT')")
-    public ResponseEntity<Invitation> sendInvitation(@Valid @RequestBody InvitationRequest request, Authentication authentication){
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(invitationService.sendInvitation(request,authentication.getName()));
+    @PostMapping("/send")
+    @PreAuthorize("hasAnyRole('OWNER','MANAGEMENT')")
+    public ResponseEntity<String> sendInvitation(@Valid @RequestBody InvitationProviderRequest request)
+    {
+        invitationService.inviteProvider(request.getEmail());
+        return ResponseEntity.ok("Invitation Has been sent successfully");
     }
 
-    @GetMapping
-    public ResponseEntity<List<InvitationResponse>> getMyInvitations(@PathVariable Long invitationId ,Authentication authentication){
-        return ResponseEntity.ok(invitationService.getInvitations(authentication.getName());
+    @GetMapping("/validate")
+    public ResponseEntity<String> validateInvitationToken(
+            @RequestParam String token) {
+
+        invitationService.validateToken(token);
+        return  ResponseEntity.ok("Token Is Valid");
     }
 
-    @GetMapping("/{invitationId}")
-    public ResponseEntity<InvitationResponse> getInvitationById(
-            @PathVariable Long invitationId,
-            Authentication authentication) {
-
-        return ResponseEntity.ok(invitationService.getInvitationById(
-                invitationId,
-                authentication.getName()));
-    }
-
-    @DeleteMapping("/{invitationId}")
-    public ResponseEntity<String> cancelInvitation(@PathVariable Long invitationId ,Authentication authentication) {
-        invitationService.cancelInvitation(invitationId ,authentication.getName());
-
-        return ResponseEntity.ok("Invitation Cancelled Successfully");
-    }
-
+//    @PostMapping("/register")
+//    public ResponseEntity<String> registerProvider(@RequestParam String token ,@RequestBody ProviderRegistartionRequest request){
+//        invitationService.validateToken(token);
+//        invitationService.markedAsUse(token);
+//
+//        return ResponseEntity.ok("Provider Registered Successfully");
+//    }
 }

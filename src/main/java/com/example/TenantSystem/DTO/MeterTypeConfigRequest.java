@@ -1,8 +1,13 @@
 package com.example.TenantSystem.DTO;
 
-import com.example.TenantSystem.Enum.MeterCategory;
-import jakarta.validation.constraints.*;
 
+import com.example.TenantSystem.Enum.MeterCategory;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import java.math.BigDecimal;
 
 public record MeterTypeConfigRequest(
@@ -13,3 +18,4 @@ public record MeterTypeConfigRequest(
         @Min(5) @Max(3600) int photoIntervalSeconds
 ) {
 }
+

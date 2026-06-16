@@ -1,19 +1,18 @@
 package com.example.TenantSystem.Entity.master;
 
 import com.example.TenantSystem.Enum.MeterCategory;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Table;
+import lombok.Getter;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 
-@Entity
-@Table(name = "meter_type_config")
 @Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@Entity
+@Table(name = "meter_type_configs")
 public class MeterTypeConfig extends BaseEntity {
 
     @Column(nullable = false, length = 60)
@@ -31,4 +30,16 @@ public class MeterTypeConfig extends BaseEntity {
 
     @Column(nullable = false)
     private int photoIntervalSeconds;
+
+    protected MeterTypeConfig() {
+    }
+
+    public MeterTypeConfig(String tenantCode, MeterCategory category, BigDecimal ratePerUnit, int requiredPhotoCount, int photoIntervalSeconds) {
+        this.tenantCode = tenantCode;
+        this.category = category;
+        this.ratePerUnit = ratePerUnit;
+        this.requiredPhotoCount = requiredPhotoCount;
+        this.photoIntervalSeconds = photoIntervalSeconds;
+    }
+
 }

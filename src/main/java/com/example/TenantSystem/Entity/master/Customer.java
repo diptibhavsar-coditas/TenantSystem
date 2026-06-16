@@ -2,50 +2,100 @@ package com.example.TenantSystem.Entity.master;
 
 
 import com.example.TenantSystem.Enum.MeterCategory;
-import jakarta.persistence.*;
-import jakarta.validation.constraints.*;
-import lombok.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Table;
 
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
 @Entity
 @Table(name = "customers")
 public class Customer extends BaseEntity {
 
-    @Column(nullable = false,length = 60)
+    @Column(nullable = false, length = 60)
     private String tenantCode;
 
-    @Column(nullable = false,length = 100)
+    @Column(nullable = false, length = 120)
     private String fullName;
 
-    @Column(nullable = false,length = 50)
+    @Column(nullable = false, length = 160)
     private String email;
 
-    @Column(nullable = false, length=100)
-    private String addresLine;
+    @Column(nullable = false, length = 120)
+    private String addressLine;
 
-    @Column(nullable = false, length=100)
+    @Column(nullable = false, length = 80)
+    private String stateName;
+
+    @Column(nullable = false, length = 80)
+    private String districtName;
+
+    @Column(nullable = false, length = 80)
+    private String cityName;
+
+    @Column(nullable = false, length = 10)
+    private String pincode;
+
+    @Column(nullable = false, length = 80)
     private String areaName;
-
-    @Column(nullable = false, length=20)
-    private String district;
-
-    @Column(nullable = false, length=20)
-    private String City;
-
-    @Column(nullable = false, length=20)
-    private String State;
-
-    @Column(nullable = false)
-    private Long pinCode;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 40)
     private MeterCategory meterCategory;
 
+    protected Customer() {
+    }
 
-    public Customer(String lowerCase, @NotBlank @Size(min = 2, max = 120) String fullName, @Email @NotBlank String email, @NotBlank @Size(min = 5, max = 120) String addresLine, @NotBlank @Size(min = 2, max = 80) String areaName, @NotBlank @Size(min = 2, max = 80) String district, @NotBlank @Size(min = 2, max = 80) String city, @NotBlank @Size(min = 2, max = 80) String state, @NotBlank @Pattern(regexp = "^[1-9][0-9]{5}$") String pincode, @NotNull MeterCategory meterCategory) {
+    public Customer(String tenantCode, String fullName, String email, String addressLine, String stateName, String districtName, String cityName, String pincode, String areaName, MeterCategory meterCategory) {
+        this.tenantCode = tenantCode;
+        this.fullName = fullName;
+        this.email = email;
+        this.addressLine = addressLine;
+        this.stateName = stateName;
+        this.districtName = districtName;
+        this.cityName = cityName;
+        this.pincode = pincode;
+        this.areaName = areaName;
+        this.meterCategory = meterCategory;
+    }
+
+    public String getTenantCode() {
+        return tenantCode;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getAddressLine() {
+        return addressLine;
+    }
+
+    public String getStateName() {
+        return stateName;
+    }
+
+    public String getDistrictName() {
+        return districtName;
+    }
+
+    public String getCityName() {
+        return cityName;
+    }
+
+    public String getPincode() {
+        return pincode;
+    }
+
+    public String getAreaName() {
+        return areaName;
+    }
+
+    public MeterCategory getMeterCategory() {
+        return meterCategory;
     }
 }

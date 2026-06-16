@@ -4,9 +4,11 @@ import com.example.TenantSystem.Entity.master.AppUser;
 import com.example.TenantSystem.exception.BadRequestException;
 import com.example.TenantSystem.repository.AppUserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class UserService {
     private final AppUserRepository appUserRepository;
     private final PasswordEncoder passwordEncoder;

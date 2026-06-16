@@ -15,30 +15,29 @@ import org.springframework.stereotype.Service;
 public class EmailService {
     private final JavaMailSender mailSender;
 
-    @Value("${spring.mail.username}")
-    private  String sender;
+//    @Value("${spring.mail.username}")
+//    private  String sender;
 
-    public String sendSimpleMail(EmailDetails emailDetails)
-    {
-        try {
-            SimpleMailMessage mailMessage = new SimpleMailMessage();
+      @Value("${app.frontend.url}")
+      private String frontendUrl;
 
-            mailMessage.setFrom(sender);
+      public void sendInvitationEmail(String email, String token){
+          String invitationLink =frontendUrl+"/provider/register?token=" +token;
 
-            mailMessage.setTo(emailDetails.getRecipient());
-            mailMessage.setText(emailDetails.getMessage());
-            mailMessage.setSubject(emailDetails.getSubject());
+          SimpleMailMessage msg = new SimpleMailMessage();
 
-            mailSender.send(mailMessage);
+          msg.setTo(email);
+          msg.setSubject("Elctricity Provider Email Invitation");
 
-            return "Mail has been sent successfully";
+          msg.setText("Dear Eletricity Provider ," +
+                  "PLease register your plaform using following link "+invitationLink
+                  +" This link will be deactivate after 48 hours "
+                  +"Regards , Admin Team "
+          );
 
-        }
-        catch(Exception e){
-            log.error("Error at sending mail : {}" ,e.getMessage());
-            return "Error While Sending the mail";
-        }
+          mailSender.send(msg);
 
 
-    }
+      }
+
 }
